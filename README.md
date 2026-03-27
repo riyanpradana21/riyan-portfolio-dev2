@@ -34,12 +34,12 @@ Selamat datang di repositori portfolio pribadi saya. Proyek ini dibangun dengan 
 
 1.  **Clone repositori ini:**
     ```bash
-    git clone [https://github.com/riyanpradana21/portfolio.git](https://github.com/riyanpradana21/portfolio.git)
+    git clone https://github.com/riyanpradana21/riyan-portfolio-dev2.git
     ```
 
 2.  **Masuk ke direktori proyek:**
     ```bash
-    cd portfolio
+    cd portfolio-dev2
     ```
 
 3.  **Instal dependensi:**
