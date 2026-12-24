@@ -39,9 +39,9 @@ export default function Navbar() {
             Contact
           </a>
         </div>
-        <button className="bg-black text-white px-6 py-2.5 rounded-full text-[10px] font-bold uppercase tracking-widest hover:scale-105 transition-transform">
+        <a href="#contact" className="bg-black text-white px-6 py-2.5 rounded-full text-[10px] font-bold uppercase tracking-widest hover:scale-105 transition-transform">
           Hire Me
-        </button>
+        </a>
       </div>
     </motion.nav>
   );

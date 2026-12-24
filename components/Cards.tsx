@@ -130,6 +130,23 @@ export default function AboutSection() {
                 </div>
               </div>
 
+              <div className="relative flex items-start gap-5 pl-1">
+                <div className="w-12 h-12 flex items-center justify-center bg-gray-50 rounded-2xl border border-gray-100 shrink-0 z-10">
+                  <Briefcase className="text-gray-400" size={18} />
+                </div>
+                <div>
+                  <p className="font-bold text-gray-900 leading-tight">
+                    DevOps Engineer
+                  </p>
+                  <p className="text-gray-500 font-medium">
+                    WNG Group
+                  </p>
+                  <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mt-1">
+                    Jun 2025 - Present
+                  </p>
+                </div>
+              </div>
+
               {/* Exp 2 */}
               <div className="relative flex items-start gap-5 pl-1">
                 <div className="w-12 h-12 flex items-center justify-center bg-gray-50 rounded-2xl border border-gray-100 shrink-0 z-10">

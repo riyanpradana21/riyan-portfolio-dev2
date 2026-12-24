@@ -66,13 +66,18 @@ export default function ContactSection() {
               </a>
             </div>
 
-            <button className="flex items-center gap-3 bg-gradient-to-r from-emerald-600 to-blue-600 text-white px-8 py-4 rounded-full font-semibold shadow-lg hover:scale-105 transition group">
-              Kirim Pesan via WhatsApp{" "}
+            <a
+              href="https://wa.me/6289685941997"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-gradient-to-r from-emerald-600 to-blue-600 text-white px-5 py-3 rounded-full font-semibold shadow-lg hover:scale-105 transition group"
+            >
+              Chat via WhatsApp
               <Send
-                size={18}
+                size={16}
                 className="group-hover:translate-x-1 transition-transform"
               />
-            </button>
+            </a>
           </div>
         </motion.div>
 
@@ -105,8 +110,9 @@ export default function ContactSection() {
               {/* Maps Section - Warna Normal/Terang */}
               <div className="w-full h-full relative">
                 <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126214.34139385633!2d115.15424579893964!3d-8.67268329665975!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd2409b0e5e38d7%3A0xaf03296ef30248c!2sDenpasar%2C%20Bali!5e0!3m2!1sid!2sid!4v1711350000000!5m2!1sid!2sid"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3944.577189154747!2d115.20366117497217!3d-8.65757759138389!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd2408990176885%3A0x63345415758509c1!2sUna%20Pudding!5e0!3m2!1sid!2sid!4v1718873550302!5m2!1sid!2sid"
                   className="w-full h-full border-0 contrast-[1.1] saturate-[1.2]"
+                  style={{ border: 0 }}
                   allowFullScreen
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"

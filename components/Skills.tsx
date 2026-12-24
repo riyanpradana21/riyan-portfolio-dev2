@@ -188,6 +188,14 @@ export default function Skills() {
     },
 
     {
+      name: "Proxmox",
+
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/proxmox/proxmox-original.svg",
+
+      level: "Basic",
+    },
+
+    {
       name: "Apache",
 
       icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apache/apache-original.svg",
@@ -232,15 +240,15 @@ export default function Skills() {
 
       icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
 
-      level: "Basic",
+      level: "Intermediate",
     },
 
     {
-      name: "AWS",
+      name: "Grafana",
 
-      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original.svg",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/grafana/grafana-original.svg",
 
-      level: "Intermediate",
+      level: "Basic",
     },
 
     {

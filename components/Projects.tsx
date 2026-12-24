@@ -16,7 +16,7 @@ export default function Projects() {
       title: "Tourism Destination Platform",
       description:
         "Platform eksplorasi destinasi wisata Bali yang dilengkapi fitur filtering kategori, sistem rating pengguna, dan integrasi pemesanan tiket secara real-time.",
-      image: "/projects/tourism.jpg",
+      image: "/images/project.jpeg",
       tech: ["Next.js", "Tailwind", "TypeScript"],
       github: "#",
       demo: "#",
@@ -25,7 +25,7 @@ export default function Projects() {
       title: "EasyPOS Systems",
       description:
         "Sistem Point of Sales modern untuk manajemen inventaris toko, laporan penjualan otomatis, dan dashboard analitik performa bisnis yang responsif.",
-      image: "/projects/pos.jpg",
+      image: "/images/project.jpeg",
       tech: ["Laravel", "MySQL", "Bootstrap"],
       github: "#",
       demo: "#",
@@ -34,7 +34,7 @@ export default function Projects() {
       title: "SobatSehatAI Chatbot",
       description:
         "Asisten kesehatan berbasis AI (SaaS) yang membantu pengguna melakukan diagnosa awal gejala penyakit menggunakan teknologi Natural Language Processing.",
-      image: "/projects/internet.jpg",
+      image: "/images/project.jpeg",
       tech: ["Python", "Flask", "OpenAI"],
       github: "#",
       demo: "#",
@@ -43,7 +43,7 @@ export default function Projects() {
       title: "BaliVibe Weather App",
       description:
         "Aplikasi prakiraan cuaca khusus wilayah Bali dengan akurasi tinggi, visualisasi data interaktif, dan notifikasi perubahan cuaca ekstrim bagi wisatawan.",
-      image: "/projects/internet.jpg",
+      image: "/images/project.jpeg",
       tech: ["Next.js", "Tailwind CSS", "OpenWeatherAPI"],
       github: "#",
       demo: "#",
@@ -61,7 +61,7 @@ export default function Projects() {
       title: "Bali Digital Invitation",
       description:
         "Platform undangan pernikahan digital interaktif dengan fitur manajemen RSVP, integrasi Google Maps, dan galeri foto transisi halus.",
-      image: "/projects/internet.jpg",
+      image: "/images/project.jpeg",
       tech: ["Next.js", "Tailwind CSS", "Lucide React"],
       github: "#",
       demo: "#",
@@ -70,7 +70,7 @@ export default function Projects() {
       title: "Generator Password Python",
       description:
         "Tool keamanan untuk menghasilkan kata sandi kustom yang kuat secara instan menggunakan algoritma enkripsi sederhana berbasis Python.",
-      image: "/projects/tourism.jpg",
+      image: "/images/project.jpeg",
       tech: ["Python", "Security"],
       github: "#",
       demo: "#",
@@ -79,7 +79,7 @@ export default function Projects() {
       title: "VIGO Net Corporate Site",
       description:
         "Landing page eksklusif untuk brand VIGO Net yang fokus pada konversi penjualan layanan internet dedicated dengan UI yang bersih dan modern.",
-      image: "/projects/internet.jpg",
+      image: "/images/project.jpeg",
       tech: ["Next.js", "Tailwind CSS"],
       github: "#",
       demo: "#",

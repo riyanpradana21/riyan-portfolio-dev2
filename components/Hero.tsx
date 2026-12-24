@@ -24,6 +24,7 @@ export default function Hero() {
     "Next.js Developer",
     "UI/UX Designer",
     "Junior System Tester",
+    "Junior DevOps Engineer",
   ]);
 
   return (
