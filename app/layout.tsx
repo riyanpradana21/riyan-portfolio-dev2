@@ -1,73 +1,74 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Poppins } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 
-const poppins = Poppins({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-inter",
+  display: "swap",
 });
 
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+
 export const metadata: Metadata = {
-  // Title yang mengandung Nama + Role Utama agar mudah diindex Google
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "I Putu Riyan Pradana | Software Engineer & UI/UX Designer",
-    template: "%s | Riyan.Dev",
+    default: "RIYAN.DEV — I Putu Riyan Pradana | DevOps Engineer",
+    template: "%s | RIYAN.DEV",
   },
-
-  // Deskripsi yang lebih ringkas dan mengandung kata kunci strategis
   description:
-    "Software Engineer yang berbasis di Bali, spesialis dalam pengembangan Web Modern (Next.js, Laravel) dan UI/UX Design. Fokus pada solusi sistem skalabel seperti POS dan Company Profile Website.",
-
-  // Kata kunci untuk membantu crawler
+    "DevOps Engineer based in Bali, Indonesia. Focused on Linux systems, server infrastructure, CI/CD automation, monitoring, observability, and DevSecOps.",
   keywords: [
     "I Putu Riyan Pradana",
-    "Riyan Pradana",
-    "Software Engineer Bali",
-    "Web Developer Bali",
-    "Next.js Developer Indonesia",
-    "UI/UX Designer Bali",
-    "Next Js Developer Bali",
+    "RIYAN.DEV",
+    "DevOps Engineer Bali",
+    "Linux System Administrator",
+    "Infrastructure Engineer Indonesia",
+    "DevSecOps",
+    "Docker",
+    "Proxmox",
+    "CI/CD",
+    "Next.js",
   ],
-
-  // Metadata untuk tampilan saat link dibagikan (WhatsApp, LinkedIn, Twitter)
   openGraph: {
-    title: "I Putu Riyan Pradana | Software Engineer Portfolio",
+    title: "RIYAN.DEV — Building, Automating & Securing Digital Infrastructure",
     description:
-      "Explore modern web projects, UI/UX designs, and software solutions built with Next.js and Laravel.",
-    url: "", // Ganti dengan domain asli kamu nanti
-    siteName: "Riyan.Dev Portfolio",
+      "Personal portfolio & technical blog of I Putu Riyan Pradana, DevOps Engineer in Bali, Indonesia.",
+    url: siteUrl,
+    siteName: "RIYAN.DEV",
     images: [
       {
-        url: "../public/images/og-image.png", // Pastikan kamu punya file gambar ini di folder public (1200x630px)
+        url: "/images/og-image.png",
         width: 1200,
         height: 630,
-        alt: "I Putu Riyan Pradana Portfolio",
+        alt: "RIYAN.DEV — DevOps Engineer Portfolio",
       },
     ],
-    locale: "id_ID",
+    locale: "en_US",
     type: "website",
   },
-
-  // Metadata khusus untuk Twitter/X
   twitter: {
     card: "summary_large_image",
-    title: "I Putu Riyan Pradana | Software Engineer",
+    title: "RIYAN.DEV — DevOps Engineer",
     description:
-      "Building scalable web applications and intuitive UI/UX designs.",
-    images: ["../public/images/og-image.png"],
+      "Building, Automating & Securing Digital Infrastructure.",
+    images: ["/images/og-image.png"],
   },
-
-  // Memberitahu robot mesin pencari untuk mengindex halaman ini
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
   },
 };
 
@@ -77,8 +78,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={poppins.className}>{children}</body>
+    <html
+      lang="en"
+      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} dark`}
+    >
+      <body className="font-sans antialiased bg-[#080D1A] text-[#F8FAFC] selection:bg-[#00C9FF]/30 selection:text-white">
+        {children}
+      </body>
     </html>
   );
 }

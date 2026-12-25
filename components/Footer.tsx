@@ -1,78 +1,93 @@
 "use client";
 
-import { Github, Linkedin, Mail } from "lucide-react";
-import { motion } from "framer-motion";
+import Link from "next/link";
+import { ArrowUp, Github, Linkedin, Instagram, Mail, Terminal } from "lucide-react";
 
-export default function Footer() {
-  const currentYear = new Date().getFullYear();
+interface SocialItem {
+  id: string;
+  platform: string;
+  url: string;
+  icon: string | null;
+}
+
+function SocialIcon({ icon }: { icon: string | null }) {
+  switch (icon?.toLowerCase()) {
+    case "github":
+      return <Github size={16} />;
+    case "linkedin":
+      return <Linkedin size={16} />;
+    case "instagram":
+      return <Instagram size={16} />;
+    default:
+      return <Mail size={16} />;
+  }
+}
+
+export default function Footer({
+  logoText = "RIYAN.DEV",
+  footerText = "Building, Automating & Securing Digital Infrastructure.",
+  socials = [],
+}: {
+  logoText?: string;
+  footerText?: string;
+  socials?: SocialItem[];
+}) {
+  const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-white border-t border-gray-100">
-      <div className="max-w-7xl mx-auto px-6 py-12 md:py-16">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-8">
-          {/* LEFT SIDE - BRANDING & COPYRIGHT */}
-          <div className="flex flex-col items-center md:items-start gap-2">
-            <div className="flex items-center gap-2 mb-2">
-              <span className="text-lg font-black tracking-tighter uppercase">
-                Riyan<span className="text-blue-600">.</span>Dev
+    <footer className="border-t border-slate-800/80 bg-[#060A14]">
+      <div className="max-w-7xl mx-auto px-6 py-12">
+        <div className="grid md:grid-cols-3 gap-10 items-start">
+          <div className="space-y-3">
+            <Link href="/" className="inline-flex items-center gap-2">
+              <Terminal size={18} className="text-[#00C9FF]" />
+              <span className="font-display font-bold text-lg text-white">
+                {logoText}
               </span>
-            </div>
-            <div className="text-[10px] md:text-[11px] font-black uppercase tracking-[0.2em] text-gray-400 text-center md:text-left">
-              © {currentYear}{" "}
-              <span className="text-gray-900">I Putu Riyan Pradana</span> —
-              Software Engineer • Bali
-            </div>
+            </Link>
+            <p className="text-sm text-slate-400 max-w-xs leading-relaxed">
+              {footerText}
+            </p>
           </div>
 
-          {/* RIGHT SIDE - SOCIAL LINKS */}
-          <div className="flex items-center gap-8">
-            <a
-              href="https://github.com/riyanpradana21"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center gap-3 text-gray-400 hover:text-black transition-all duration-300"
-            >
-              <Github
-                size={18}
-                className="group-hover:scale-110 transition-transform"
-              />
-              <span className="hidden md:inline text-[10px] font-black uppercase tracking-widest">
-                Github
-              </span>
-            </a>
+          <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium text-slate-400">
+            <Link href="/" className="hover:text-[#00C9FF] transition-colors">Home</Link>
+            <Link href="/about" className="hover:text-[#00C9FF] transition-colors">About</Link>
+            <Link href="/experience" className="hover:text-[#00C9FF] transition-colors">Experience</Link>
+            <Link href="/skills" className="hover:text-[#00C9FF] transition-colors">Expertise</Link>
+            <Link href="/projects" className="hover:text-[#00C9FF] transition-colors">Projects</Link>
+            <Link href="/certifications" className="hover:text-[#00C9FF] transition-colors">Certifications</Link>
+            <Link href="/blog" className="hover:text-[#00C9FF] transition-colors">Blog</Link>
+            <Link href="/contact" className="hover:text-[#00C9FF] transition-colors">Contact</Link>
+          </div>
 
-            <a
-              href="https://www.linkedin.com/in/i-putu-riyan-pradana-65886125b/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center gap-3 text-gray-400 hover:text-[#0077B5] transition-all duration-300"
+          <div className="flex md:justify-end items-center gap-3">
+            {socials.map((s) => (
+              <a
+                key={s.id}
+                href={s.url}
+                target={s.url.startsWith("mailto:") ? undefined : "_blank"}
+                rel={s.url.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+                aria-label={s.platform}
+                className="p-2.5 rounded-lg bg-[#101A2B] border border-slate-800 text-slate-400 hover:text-[#00C9FF] hover:border-[#00C9FF]/40 transition-colors"
+              >
+                <SocialIcon icon={s.icon} />
+              </a>
+            ))}
+            <button
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              aria-label="Back to top"
+              className="p-2.5 rounded-lg bg-[#101A2B] border border-slate-800 text-slate-400 hover:text-white hover:border-slate-600 transition-colors cursor-pointer"
             >
-              <Linkedin
-                size={18}
-                className="group-hover:scale-110 transition-transform"
-              />
-              <span className="hidden md:inline text-[10px] font-black uppercase tracking-widest">
-                LinkedIn
-              </span>
-            </a>
-
-            <a
-              href="mailto:riyanpradana21@gmail.com"
-              className="group flex items-center gap-3 text-gray-400 hover:text-[#EA4335] transition-all duration-300"
-            >
-              <Mail
-                size={18}
-                className="group-hover:scale-110 transition-transform"
-              />
-              <span className="hidden md:inline text-[10px] font-black uppercase tracking-widest">
-                Email
-              </span>
-            </a>
+              <ArrowUp size={16} />
+            </button>
           </div>
         </div>
 
-        {/* BOTTOM ACCENT */}
-        <div className="mt-12 h-[1px] w-full bg-gradient-to-r from-transparent via-gray-100 to-transparent opacity-50"></div>
+        <div className="mt-10 pt-6 border-t border-slate-800/70 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+          <p>© {year} I Putu Riyan Pradana — {logoText}. All rights reserved.</p>
+          <p className="font-mono text-[11px]">Denpasar, Bali, Indonesia</p>
+        </div>
       </div>
     </footer>
   );

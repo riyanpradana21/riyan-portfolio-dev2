@@ -1,80 +1,75 @@
-# 👨‍💻 I Putu Riyan Pradana — Personal Portfolio v2.0
+# RIYAN.DEV — Personal Portfolio & DevOps CMS Platform
 
-![Next.js](https://img.shields.io/badge/Next.js-14+-black?style=for-the-badge&logo=next.js)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-blue?style=for-the-badge&logo=tailwind-css)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=for-the-badge&logo=typescript)
-![Vercel](https://img.shields.io/badge/Vercel-Deployed-black?style=for-the-badge&logo=vercel)
+Integrated personal portfolio and custom Content Management System (CMS) for **I Putu Riyan Pradana** (DevOps Engineer), built with Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4, Prisma ORM, and **MySQL 8.x**.
 
-Selamat datang di repositori portfolio pribadi saya. Proyek ini dibangun dengan **Next.js 14+** menggunakan **App Router**, dirancang untuk performa tinggi, SEO yang optimal, dan antarmuka pengguna yang modern (*Clean & Minimalist*).
+## Requirements
+- Node.js 20+ (tested on v22.16.0)
+- MySQL 8.x database
 
----
+## Setup & Deployment
 
-## 🚀 Tech Stack
+1. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-* **Framework:** [Next.js 14](https://nextjs.org/) (App Router)
-* **Styling:** [Tailwind CSS](https://tailwindcss.com/)
-* **Animations:** [Framer Motion](https://www.framer.com/motion/)
-* **Icons:** [Lucide React](https://lucide.dev/)
-* **State Management:** React Hooks
-* **Deployment:** [Vercel](https://vercel.com/)
+2. **Configure environment variables**
+   Copy `.env.example` to `.env` and fill in your values (never commit `.env`):
+   ```env
+   DATABASE_URL="mysql://USER:PASSWORD@HOST:3306/riyan_dev"
+   AUTH_SECRET="your-random-secret-min-32-chars"
+   ADMIN_EMAIL="admin@riyan.dev"
+   ADMIN_PASSWORD="your-strong-initial-password"
+   ADMIN_NAME="I Putu Riyan Pradana"
+   NEXT_PUBLIC_SITE_URL="http://localhost:3000"
+   MEDIA_STORAGE_PATH="public/uploads"
+   ```
 
----
+3. **Create the MySQL database**
+   ```sql
+   CREATE DATABASE riyan_dev CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   ```
 
-## ✨ Fitur Utama
+4. **Generate Prisma client, run migrations/push & seed**
+   ```bash
+   npx prisma generate
+   npx prisma db push
+   npx tsx prisma/seed.ts
+   ```
+   The seed script is **idempotent** and reads `ADMIN_EMAIL` / `ADMIN_PASSWORD` strictly from environment variables.
 
-* **Modern Hero Section:** Dilengkapi dengan *Typing Animation* dan mockup VS Code yang responsif serta adaptif di perangkat mobile.
-* **Project Showcase:** Menampilkan proyek terbaik seperti **EasyPOS**, **SobatSehatAI**, dan **BaliVibe** dengan sistem **Pagination** (6 data per halaman).
-* **SEO Optimized:** Metadata lengkap dengan *OpenGraph* dan *Twitter Cards* untuk berbagi ke LinkedIn & WhatsApp dengan tampilan profesional.
-* **Mobile First Design:** Layout grid yang fleksibel dan navigasi yang sudah dioptimalkan agar tidak bertabrakan dengan Navbar.
-* **Clean Code:** Struktur komponen yang modular, terdokumentasi, dan mudah di-*maintain*.
+5. **Development server**
+   ```bash
+   npm run dev
+   ```
+   - Public site: `http://localhost:3000`
+   - CMS Admin login: `http://localhost:3000/admin/login`
 
----
+6. **Production build & start**
+   ```bash
+   npm run build
+   npm run start
+   ```
 
-## 🛠️ Cara Menjalankan Secara Lokal
+## Backup & Restore (MySQL)
+```bash
+# Backup
+mysqldump -u USER -p riyan_dev > backup_riyan_dev.sql
 
-1.  **Clone repositori ini:**
-    ```bash
-    git clone https://github.com/riyanpradana21/riyan-portfolio-dev2.git
-    ```
+# Restore
+mysql -u USER -p riyan_dev < backup_riyan_dev.sql
+```
 
-2.  **Masuk ke direktori proyek:**
-    ```bash
-    cd portfolio-dev2
-    ```
+## Security Highlights
+- Single-administrator authentication (no public registration)
+- `bcryptjs` password hashing + `HS256` JWT stored in `HttpOnly`, `SameSite=Lax` cookie backed by DB `sessions` table
+- Server-side `requireAdmin()` check on every `/api/admin/*` route and `/admin` layout
+- Zod validation & `sanitize-html` sanitization for Tiptap rich-text articles
+- Magic-byte verification for Media Library uploads (`JPG`, `PNG`, `WEBP`, `GIF`, `PDF`, max 5 MB)
+- Rate limiting on login and contact form + honeypot anti-spam
+- Audit logging in `activity_logs`
 
-3.  **Instal dependensi:**
-    ```bash
-    npm install
-    # atau
-    yarn install
-    ```
-
-4.  **Jalankan server pengembangan:**
-    ```bash
-    npm run dev
-    ```
-
-Buka [http://localhost:3000](http://localhost:3000) di browser Anda untuk melihat hasilnya.
-
----
-
-## 📂 Struktur Folder Utama
-
-```text
-├── app/               # Next.js App Router (Pages, Layout, & Metadata)
-├── components/        # Komponen UI (Hero, About, Projects, Footer, dll)
-├── hooks/             # Custom React Hooks (useTyping.ts)
-├── public/            # Aset statis (Images, Projects, OG-Image)
-└── tailwind.config.ts # Konfigurasi kustom tema dan palet warna
-
-📧 Kontak & Kolaborasi
-
-Saya terbuka untuk peluang kerja sebagai Software Engineer atau proyek Freelance. Mari terhubung!
-
-    Email: riyanpradana21@gmail.com
-
-    LinkedIn: I Putu Riyan Pradana
-
-    GitHub: riyanpradana21
-
-Developed with ❤️ by Riyan Pradana | Bali, Indonesia 🇮🇩
+## Contact
+- Email: `riyanpradana21@gmail.com`
+- LinkedIn: I Putu Riyan Pradana
+- GitHub: [riyanpradana21](https://github.com/riyanpradana21)

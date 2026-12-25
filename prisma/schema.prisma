@@ -1,0 +1,480 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+}
+
+enum ContentStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum ProjectStatus {
+  PLANNING
+  IN_PROGRESS
+  COMPLETED
+  MAINTENANCE
+  ARCHIVED
+}
+
+enum EmploymentType {
+  FULL_TIME
+  PART_TIME
+  CONTRACT
+  INTERNSHIP
+  FREELANCE
+}
+
+enum AvailabilityStatus {
+  AVAILABLE
+  OPEN_TO_OPPORTUNITIES
+  BUSY
+  UNAVAILABLE
+}
+
+enum MessageStatus {
+  UNREAD
+  READ
+  ARCHIVED
+}
+
+enum CategoryType {
+  BLOG
+  PROJECT
+}
+
+// 1. Authentication
+model User {
+  id           String        @id @default(cuid())
+  email        String        @unique
+  name         String
+  passwordHash String        @map("password_hash")
+  role         UserRole      @default(ADMIN)
+  isActive     Boolean       @default(true) @map("is_active")
+  lastLoginAt  DateTime?     @map("last_login_at")
+  createdAt    DateTime      @default(now()) @map("created_at")
+  updatedAt    DateTime      @updatedAt @map("updated_at")
+  sessions     Session[]
+  posts        Post[]
+  activityLogs ActivityLog[]
+  uploadedMedia Media[]
+
+  @@map("users")
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id")
+  tokenHash String   @unique @map("token_hash")
+  expiresAt DateTime @map("expires_at")
+  ipAddress String?  @map("ip_address") @db.VarChar(64)
+  userAgent String?  @map("user_agent") @db.VarChar(255)
+  createdAt DateTime @default(now()) @map("created_at")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("sessions")
+}
+
+// 2. Profile & Social Links
+model Profile {
+  id                 String             @id @default(cuid())
+  fullName           String             @map("full_name")
+  professionalTitle  String             @map("professional_title")
+  tagline            String             @db.VarChar(255)
+  shortBio           String             @map("short_bio") @db.Text
+  fullBio            String             @map("full_bio") @db.LongText
+  engineeringPhilosophy String?         @map("engineering_philosophy") @db.Text
+  location           String
+  email              String
+  phone              String?
+  profilePhotoUrl    String?            @map("profile_photo_url")
+  cvFileUrl          String?            @map("cv_file_url")
+  availabilityStatus AvailabilityStatus @default(OPEN_TO_OPPORTUNITIES) @map("availability_status")
+  availabilityText   String?            @map("availability_text")
+  githubUsername     String?            @map("github_username")
+  educationTitle     String?            @map("education_title")
+  educationInstitution String?          @map("education_institution")
+  educationStatus    String?            @map("education_status")
+  createdAt          DateTime           @default(now()) @map("created_at")
+  updatedAt          DateTime           @updatedAt @map("updated_at")
+  socialLinks        SocialLink[]
+
+  @@map("profiles")
+}
+
+model SocialLink {
+  id           String   @id @default(cuid())
+  profileId    String   @map("profile_id")
+  platform     String
+  label        String
+  url          String
+  icon         String?
+  displayOrder Int      @default(0) @map("display_order")
+  isActive     Boolean  @default(true) @map("is_active")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+  profile      Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@index([profileId])
+  @@index([displayOrder])
+  @@map("social_links")
+}
+
+// 3. Technologies (shared normalized catalog)
+model Technology {
+  id                  String                 @id @default(cuid())
+  name                String                 @unique
+  slug                String                 @unique
+  icon                String?
+  category            String?
+  createdAt           DateTime               @default(now()) @map("created_at")
+  updatedAt           DateTime               @updatedAt @map("updated_at")
+  projectTechnologies ProjectTechnology[]
+  experienceTechs     ExperienceTechnology[]
+
+  @@map("technologies")
+}
+
+// 4. Experience
+model Experience {
+  id              String                 @id @default(cuid())
+  company         String
+  position        String
+  employmentType  EmploymentType         @default(FULL_TIME) @map("employment_type")
+  location        String?
+  startDate       DateTime               @map("start_date")
+  endDate         DateTime?              @map("end_date")
+  isCurrent       Boolean                @default(false) @map("is_current")
+  description     String?                @db.Text
+  responsibilities String?               @db.Text
+  companyLogoUrl  String?                @map("company_logo_url")
+  displayOrder    Int                    @default(0) @map("display_order")
+  isActive        Boolean                @default(true) @map("is_active")
+  createdAt       DateTime               @default(now()) @map("created_at")
+  updatedAt       DateTime               @updatedAt @map("updated_at")
+  technologies    ExperienceTechnology[]
+
+  @@index([displayOrder])
+  @@index([isActive])
+  @@map("experiences")
+}
+
+model ExperienceTechnology {
+  experienceId String     @map("experience_id")
+  technologyId String     @map("technology_id")
+  experience   Experience @relation(fields: [experienceId], references: [id], onDelete: Cascade)
+  technology   Technology @relation(fields: [technologyId], references: [id], onDelete: Cascade)
+
+  @@id([experienceId, technologyId])
+  @@map("experience_technologies")
+}
+
+// 5. Skills
+model SkillCategory {
+  id           String   @id @default(cuid())
+  name         String   @unique
+  slug         String   @unique
+  description  String?  @db.Text
+  icon         String?
+  accentColor  String?  @map("accent_color")
+  displayOrder Int      @default(0) @map("display_order")
+  isActive     Boolean  @default(true) @map("is_active")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+  skills       Skill[]
+
+  @@index([displayOrder])
+  @@map("skill_categories")
+}
+
+model Skill {
+  id           String        @id @default(cuid())
+  categoryId   String        @map("category_id")
+  name         String
+  slug         String        @unique
+  description  String?       @db.Text
+  icon         String?
+  displayOrder Int           @default(0) @map("display_order")
+  isFeatured   Boolean       @default(false) @map("is_featured")
+  isActive     Boolean       @default(true) @map("is_active")
+  createdAt    DateTime      @default(now()) @map("created_at")
+  updatedAt    DateTime      @updatedAt @map("updated_at")
+  category     SkillCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@index([categoryId])
+  @@index([isActive, isFeatured])
+  @@index([displayOrder])
+  @@map("skills")
+}
+
+// 6. Categories & Tags (shared for Projects and Blog)
+model Category {
+  id          String       @id @default(cuid())
+  name        String
+  slug        String       @unique
+  description String?      @db.Text
+  type        CategoryType
+  createdAt   DateTime     @default(now()) @map("created_at")
+  updatedAt   DateTime     @updatedAt @map("updated_at")
+  posts       Post[]
+  projects    Project[]
+
+  @@index([type])
+  @@map("categories")
+}
+
+model Tag {
+  id        String    @id @default(cuid())
+  name      String    @unique
+  slug      String    @unique
+  createdAt DateTime  @default(now()) @map("created_at")
+  postTags  PostTag[]
+
+  @@map("tags")
+}
+
+// 7. Projects
+model Project {
+  id              String              @id @default(cuid())
+  title           String
+  slug            String              @unique
+  summary         String              @db.Text
+  description     String              @db.LongText
+  thumbnailUrl    String?             @map("thumbnail_url")
+  categoryId      String?             @map("category_id")
+  githubUrl       String?             @map("github_url")
+  liveDemoUrl     String?             @map("live_demo_url")
+  projectStatus   ProjectStatus       @default(COMPLETED) @map("project_status")
+  status          ContentStatus       @default(DRAFT)
+  isFeatured      Boolean             @default(false) @map("is_featured")
+  displayOrder    Int                 @default(0) @map("display_order")
+  seoTitle        String?             @map("seo_title")
+  seoDescription  String?             @map("seo_description") @db.Text
+  publishedAt     DateTime?           @map("published_at")
+  viewCount       Int                 @default(0) @map("view_count")
+  createdAt       DateTime            @default(now()) @map("created_at")
+  updatedAt       DateTime            @updatedAt @map("updated_at")
+  category        Category?           @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  technologies    ProjectTechnology[]
+  images          ProjectImage[]
+
+  @@index([categoryId])
+  @@index([status, isFeatured])
+  @@index([displayOrder])
+  @@map("projects")
+}
+
+model ProjectTechnology {
+  projectId    String     @map("project_id")
+  technologyId String     @map("technology_id")
+  project      Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  technology   Technology @relation(fields: [technologyId], references: [id], onDelete: Cascade)
+
+  @@id([projectId, technologyId])
+  @@map("project_technologies")
+}
+
+model ProjectImage {
+  id           String   @id @default(cuid())
+  projectId    String   @map("project_id")
+  url          String
+  altText      String?  @map("alt_text")
+  caption      String?
+  displayOrder Int      @default(0) @map("display_order")
+  createdAt    DateTime @default(now()) @map("created_at")
+  project      Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+  @@map("project_images")
+}
+
+// 8. Certifications
+model Certification {
+  id             String    @id @default(cuid())
+  name           String
+  issuer         String
+  credentialId   String?   @map("credential_id")
+  credentialUrl  String?   @map("credential_url")
+  issueDate      DateTime  @map("issue_date")
+  expirationDate DateTime? @map("expiration_date")
+  imageUrl       String?   @map("image_url")
+  description    String?   @db.Text
+  isActive       Boolean   @default(true) @map("is_active")
+  displayOrder   Int       @default(0) @map("display_order")
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+
+  @@index([isActive, displayOrder])
+  @@map("certifications")
+}
+
+// 9. Blog
+model Post {
+  id              String        @id @default(cuid())
+  title           String
+  slug            String        @unique
+  excerpt         String        @db.Text
+  content         String        @db.LongText
+  featuredImageUrl String?      @map("featured_image_url")
+  authorId        String        @map("author_id")
+  categoryId      String?       @map("category_id")
+  status          ContentStatus @default(DRAFT)
+  seoTitle        String?       @map("seo_title")
+  seoDescription  String?       @map("seo_description") @db.Text
+  readingTimeMin  Int?          @map("reading_time_min")
+  publishedAt     DateTime?     @map("published_at")
+  viewCount       Int           @default(0) @map("view_count")
+  createdAt       DateTime      @default(now()) @map("created_at")
+  updatedAt       DateTime      @updatedAt @map("updated_at")
+  author          User          @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  category        Category?     @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  tags            PostTag[]
+
+  @@index([authorId])
+  @@index([categoryId])
+  @@index([status, publishedAt])
+  @@map("posts")
+}
+
+model PostTag {
+  postId String @map("post_id")
+  tagId  String @map("tag_id")
+  post   Post   @relation(fields: [postId], references: [id], onDelete: Cascade)
+  tag    Tag    @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([postId, tagId])
+  @@map("post_tags")
+}
+
+// 10. Media Library
+model Media {
+  id           String   @id @default(cuid())
+  filename     String
+  originalName String   @map("original_name")
+  url          String
+  mimeType     String   @map("mime_type")
+  sizeBytes    Int      @map("size_bytes")
+  altText      String?  @map("alt_text")
+  folder       String   @default("general")
+  uploadedById String?  @map("uploaded_by_id")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+  uploadedBy   User?    @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
+
+  @@index([mimeType])
+  @@index([folder])
+  @@map("media")
+}
+
+// 11. Testimonials
+model Testimonial {
+  id           String   @id @default(cuid())
+  name         String
+  position     String
+  company      String
+  message      String   @db.Text
+  photoUrl     String?  @map("photo_url")
+  isVisible    Boolean  @default(true) @map("is_visible")
+  displayOrder Int      @default(0) @map("display_order")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@index([isVisible, displayOrder])
+  @@map("testimonials")
+}
+
+// 12. Contact Messages
+model ContactMessage {
+  id        String        @id @default(cuid())
+  name      String
+  email     String
+  subject   String
+  message   String        @db.Text
+  status    MessageStatus @default(UNREAD)
+  ipAddress String?       @map("ip_address") @db.VarChar(64)
+  userAgent String?       @map("user_agent") @db.VarChar(255)
+  createdAt DateTime      @default(now()) @map("created_at")
+  updatedAt DateTime      @updatedAt @map("updated_at")
+
+  @@index([status, createdAt])
+  @@map("contact_messages")
+}
+
+// 13. Site Settings & Navigation
+model SiteSetting {
+  id              String   @id @default("default")
+  siteName        String   @default("RIYAN.DEV") @map("site_name")
+  siteDescription String   @map("site_description") @db.Text
+  logoText        String   @default("RIYAN.DEV") @map("logo_text")
+  faviconUrl      String?  @map("favicon_url")
+  primaryEmail    String   @map("primary_email")
+  footerText      String   @map("footer_text") @db.Text
+  defaultSeoTitle String?  @map("default_seo_title")
+  defaultSeoDesc  String?  @map("default_seo_desc") @db.Text
+  defaultOgImage  String?  @map("default_og_image")
+  whatsappNumber  String?  @map("whatsapp_number")
+  maintenanceMode Boolean  @default(false) @map("maintenance_mode")
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  @@map("site_settings")
+}
+
+model NavigationItem {
+  id           String   @id @default(cuid())
+  label        String
+  href         String
+  location     String   @default("header")
+  isExternal   Boolean  @default(false) @map("is_external")
+  isVisible    Boolean  @default(true) @map("is_visible")
+  displayOrder Int      @default(0) @map("display_order")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@index([location, isVisible, displayOrder])
+  @@map("navigation_items")
+}
+
+// 14. Analytics Events
+model PageView {
+  id        String   @id @default(cuid())
+  path      String   @db.VarChar(255)
+  entityType String? @map("entity_type") @db.VarChar(32)
+  entityId  String?  @map("entity_id") @db.VarChar(64)
+  referrer  String?  @db.VarChar(255)
+  visitorHash String? @map("visitor_hash") @db.VarChar(64)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([path, createdAt])
+  @@index([entityType, entityId])
+  @@index([createdAt])
+  @@map("page_views")
+}
+
+// 15. Audit Logs
+model ActivityLog {
+  id        String   @id @default(cuid())
+  userId    String?  @map("user_id")
+  action    String   @db.VarChar(64)
+  entity    String   @db.VarChar(64)
+  entityId  String?  @map("entity_id") @db.VarChar(64)
+  metadata  Json?
+  ipAddress String?  @map("ip_address") @db.VarChar(64)
+  createdAt DateTime @default(now()) @map("created_at")
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([entity, entityId])
+  @@index([createdAt])
+  @@map("activity_logs")
+}
