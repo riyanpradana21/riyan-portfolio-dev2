@@ -1,4 +1,13 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
+const { execFileSync } = require("child_process");
+if (process.platform === "linux") {
+  try {
+    execFileSync("taskset", ["-pc", "0", String(process.pid)], { stdio: "ignore" });
+  } catch {
+    // Ignore if taskset is unavailable
+  }
+}
+
 const { createServer } = require("http");
 const { parse } = require("url");
 const next = require("next");
